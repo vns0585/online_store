@@ -19,6 +19,7 @@
     <p>Заголовок: {{ object.title }}</p>
     <p>Содержимое: {{ object.content}}</p>
     <p>Дата добавления: {{ object.created_at|date:'d M Y' }}</p>
+    <p>Количество просмотров: {{ object.views_count }}</p>
 
     <a class="btn btn-lg btn-block btn-outline-primary" href="{% url 'blog:post_list' %}" role="button">Назад</a>
 {% endblock %}

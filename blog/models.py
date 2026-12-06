@@ -8,7 +8,7 @@ class Post(models.Model):
                               help_text='Загрузите изображение')
     created_at = models.DateTimeField(auto_now_add=True)
     is_published = models.BooleanField(verbose_name='Признак публикации', help_text='Отметьте, если нужно опубликовать',
-                                       default=False)
+                                       default=True)
     views_count = models.PositiveIntegerField(verbose_name='Количество просмотров', editable=False, default=0)
 
     class Meta:

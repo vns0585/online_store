@@ -1,0 +1,25 @@
+{% extends 'blog/base.html' %}
+{% load my_tags %}
+{% block title %}{{ object.title }}{% endblock %}
+{% block content %}
+    <h1 class="mb-4">{{ object.title }}</h1>
+
+    {% if object.preview %}
+        <img src="{{ object.preview|media_filter }}"
+             class="img-fluid rounded mb-4"
+             style="max-width: 400px;"
+             alt="{{ object.title }}">
+    {% else %}
+        <div class="bg-light rounded mb-4 d-flex align-items-center justify-content-center text-muted"
+             style="width: 400px; height: 300px;">
+            Изображение отсутствует
+        </div>
+    {% endif %}
+
+    <p>Заголовок: {{ object.title }}</p>
+    <p>Содержимое: {{ object.content}}</p>
+    <p>Дата добавления: {{ object.created_at|date:'d M Y' }}</p>
+    <p>Количество просмотров: {{ object.views_count }}</p>
+
+    <a class="btn btn-lg btn-block btn-outline-primary" href="{% url 'blog:post_list' %}" role="button">Назад</a>
+{% endblock %}

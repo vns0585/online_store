@@ -11,7 +11,7 @@ class User(AbstractUser):
                                help_text='Введите вашу страну')
     avatar = models.ImageField(upload_to='users/avatars/', verbose_name='Аватар', null=True, blank=True,
                                help_text='Загрузите свой аватар')
-    USERNAME_FIELD = "email"
+    USERNAME_FIELD = 'email'
     REQUIRED_FIELDS = []
 
     class Meta:

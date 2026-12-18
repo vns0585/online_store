@@ -11,12 +11,8 @@
             </button>
         </form>
         {% else %}
-        <form class="btn" method="post" action="{% url 'users:login' %}">
-            {% csrf_token %}
-            <button class="p-2 btn btn-outline-primary" type="submit">
-                Вход
-            </button>
-        </form>
+            <a class="p-2 btn btn-outline-primary" href="{% url 'users:login' %}">Войти</a>
+            <a class="p-2 btn btn-outline-primary" href="{% url 'users:register' %}">Регистрация</a>
         {% endif %}
     </nav>
 </div>

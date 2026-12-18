@@ -26,7 +26,8 @@ class Product(models.Model):
     image = models.ImageField(upload_to='products/image', blank=True, null=True, verbose_name='Изображение',
                               help_text='Загрузите изображение продукта')
     # категория
-    category = models.ForeignKey(to=Category, on_delete=models.SET_NULL, blank=True, null=True, related_name='products')
+    category = models.ForeignKey(to=Category, on_delete=models.SET_NULL, blank=True, null=True, related_name='products',
+                                 verbose_name='Категория', help_text='Выберите категорию')
     # цена за покупку
     price = models.DecimalField(max_digits=10, decimal_places=2, verbose_name='Цена', help_text='Введите цену')
     # дата создания

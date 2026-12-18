@@ -2,7 +2,8 @@
 {% block content %}
 <div class="pricing-header px-3 py-3 pt-md-5 pb-md-4 mx-auto text-center">
     <h1 class="display-4">Online-store</h1>
-    <p class="lead">Online-store - это отличный вариант приобрести необходимый товар.</p>
+    <p class="lead">Online-store - это отличный вариант приобрести или продать товар.</p>
+    <a class="p-2 btn btn-outline-primary" href="{% url 'catalog:product_create' %}">Создать товар</a>
 </div>
 <div class="row text-center">
     {% for product in object_list %}
@@ -17,6 +18,8 @@
                     {{ product.description|truncatechars:100 }}
                 </p>
                 <a class="btn btn-lg btn-block btn-outline-primary" href="{% url 'catalog:product_detail' product.pk %}" role="button">Подробности</a>
+                <a class="btn btn-lg btn-block btn-outline-primary" href="{% url 'catalog:product_update' product.pk %}" role="button">Редактировать</a>
+                <a class="btn btn-lg btn-block btn-outline-primary" href="{% url 'catalog:product_delete' product.pk %}" role="button">Удалить</a>
             </div>
         </div>
     </div>

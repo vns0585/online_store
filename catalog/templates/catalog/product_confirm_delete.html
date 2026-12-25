@@ -6,9 +6,13 @@
             <form class="row" method="post" enctype="multipart/form-data">
                 <div class="card">
                     <div class="card-body">
-                        {% csrf_token %}
-                        <h1>Вы действительно хотите удалить {{ object.title }}?</h1>
-                        <button type="submit" class="btn btn-lg btn-danger">Удалить</button>
+                        {% if 'catalog.can_unpublish_product' in perms %}
+                            {% csrf_token %}
+                            <h1>Вы действительно хотите удалить {{ object.title }}?</h1>
+                            <button type="submit" class="btn btn-lg btn-danger">Удалить</button>
+                        {% else %}
+                            <h1>У вас нет прав на удаление данного продукта!</h1>
+                        {% endif %}
                         <a class="btn btn-lg btn-block btn-outline-primary" href="{% url 'catalog:product_list' %}" role="button">Назад</a>
                     </div>
                 </div>

@@ -9,10 +9,14 @@ from django.contrib.auth.mixins import LoginRequiredMixin
 
 from catalog.forms import ProductForm, ProductModeratorForm
 from catalog.models import Product
+from catalog.services import get_products_from_cache
 
 
 class ProductListView(ListView):
     model = Product
+
+    def get_queryset(self):
+        return get_products_from_cache()
 
 
 class ContactsView(View):

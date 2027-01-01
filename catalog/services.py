@@ -15,3 +15,9 @@ def get_products_from_cache():
     products = Product.objects.all()
     cache.set(key, products)
     return products
+
+
+def get_products_by_category(category_id):
+    """Получает список продуктов из указанной категории"""
+    products = Product.objects.filter(category=category_id)
+    return products
